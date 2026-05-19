@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced Wafer Fab Defect Expert System</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Case input panel">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Advanced Wafer Fab</p>
+            <h1>製程缺陷專家系統</h1>
+          </div>
+          <div class="header-actions">
+            <a class="streamlit-link" href="http://localhost:8501" target="_blank" rel="noreferrer">Streamlit 版</a>
+            <button class="icon-button" id="resetBtn" type="button" title="重設輸入" aria-label="重設輸入">↺</button>
+          </div>
+        </div>
+
+        <div class="case-meta">
+          <label>
+            製程站點 / Tool ID
+            <input id="toolId" type="text" placeholder="例：Scanner A / Etcher B" />
+          </label>
+          <label>
+            Wafer map 分佈
+            <select id="mapPattern">
+              <option value="unknown">Unknown</option>
+              <option value="random">Random</option>
+              <option value="center-edge">Center-edge</option>
+              <option value="ring">Ring</option>
+              <option value="edge">Edge</option>
+              <option value="die-to-die">Die-to-die</option>
+              <option value="wafer-to-wafer">Wafer-to-wafer</option>
+            </select>
+          </label>
+          <label>
+            發生時間點
+            <select id="processTiming">
+              <option value="post-develop">Post-develop</option>
+              <option value="post-etch">Post-etch</option>
+              <option value="post-clean">Post-clean</option>
+              <option value="post-cmp">Post-CMP</option>
+              <option value="electrical-test">Electrical test</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="feature-list" id="featureList" aria-label="量測特徵輸入"></div>
+      </section>
+
+      <section class="diagnosis-panel" aria-label="Diagnosis panel">
+        <div class="status-strip">
+          <div>
+            <span class="label">診斷狀態</span>
+            <strong id="statusText">尚未輸入資料</strong>
+          </div>
+          <div>
+            <span class="label">最高信心</span>
+            <strong id="topConfidence">0.0%</strong>
+          </div>
+          <div>
+            <span class="label">輸入強度</span>
+            <strong id="inputStrength">0 / 50</strong>
+          </div>
+        </div>
+
+        <div class="wafer-layout">
+          <canvas id="waferCanvas" width="440" height="440" aria-label="wafer defect map preview"></canvas>
+          <div class="ranked-results" id="rankedResults"></div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="診斷細節">
+          <button class="tab active" type="button" data-tab="questions">進階排查</button>
+          <button class="tab" type="button" data-tab="solutions">形成原因與改善</button>
+          <button class="tab" type="button" data-tab="rules">推論依據</button>
+        </div>
+
+        <section class="detail-panel active" id="questionsPanel"></section>
+        <section class="detail-panel" id="solutionsPanel"></section>
+        <section class="detail-panel" id="rulesPanel"></section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
